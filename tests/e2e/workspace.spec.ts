@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("creates a project and shows the simulation workspace", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("vibewriters-locale", "en"));
   await page.goto("/");
   await page.getByRole("button", { name: /New Story World/i }).click();
   await expect(page.getByText("Project created with default story agents.")).toBeVisible();
